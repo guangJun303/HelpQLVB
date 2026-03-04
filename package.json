@@ -1,0 +1,60 @@
+{
+  "name": "helpqlvb",
+  "version": "2.0.0",
+  "description": "HelpQLVB Desktop Brain + Browser Extension automation platform",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dev:desktop": "electron . --dev",
+    "dev:extension": "node -e \"console.log('Load extension/ folder manually in browser developer mode')\"",
+    "test": "node -e \"console.log('No test suite configured yet')\"",
+    "typecheck": "node -e \"console.log('Typecheck is not configured in this scaffold')\"",
+    "lint": "node -e \"console.log('Lint is not configured in this scaffold')\"",
+    "build": "electron-builder --win --x64"
+  },
+  "keywords": [
+    "qlvb",
+    "automation",
+    "extension",
+    "electron",
+    "playwright"
+  ],
+  "author": "HelpQLVB",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "playwright": "^1.51.1",
+    "ws": "^8.18.1",
+    "zod": "^3.24.2"
+  },
+  "build": {
+    "appId": "vn.gov.tuyenquang.helpqlvb",
+    "productName": "HelpQLVB",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "HelpQLVB"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "extension/**/*",
+      "assets/**/*",
+      "node_modules/**/*"
+    ]
+  }
+}
